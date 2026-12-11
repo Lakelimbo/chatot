@@ -5,6 +5,9 @@ import { handleEvents } from "./handlers/eventHandler"
 import { DiscordClient } from "./lib/client"
 import { Logger } from "./lib/logger"
 import { loadSlashCommands } from "./loaders/slashCommands"
+import { VERSION } from "./version"
+
+export { VERSION }
 
 const client = DiscordClient.GetInstance({
   intents: [

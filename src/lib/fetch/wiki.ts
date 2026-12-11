@@ -1,4 +1,4 @@
-import { env } from "@/env"
+import { config, getMainWiki } from "@/config"
 
 import type {
   LanguageLinkParams,
@@ -24,7 +24,7 @@ export class WikiFetch {
   private defaultHeaders: Record<string, string>
 
   constructor(
-    wikiUrl: string = env.WIKI_URL,
+    wikiUrl: string = getMainWiki().url,
     defaultHeaders: Record<string, string> = {}
   ) {
     this.wikiUrl = wikiUrl
@@ -32,6 +32,7 @@ export class WikiFetch {
     this.defaultHeaders = {
       Accept: "application/json",
       "Content-Type": "application/json",
+      "User-Agent": config.userAgent,
       ...defaultHeaders,
     }
   }
@@ -54,14 +55,17 @@ export class WikiFetch {
   ): Promise<T> {
     const { method = "GET", params, body, headers = {} } = options
 
-    const response = await fetch(this.buildUrl(endpoint, params && params), {
-      method,
-      headers: {
-        ...this.defaultHeaders,
-        ...headers,
-      },
-      body: body ? JSON.stringify(body) : undefined,
-    })
+    const response = await fetch(
+      this.buildUrl(endpoint, params ? params : undefined),
+      {
+        method,
+        headers: {
+          ...this.defaultHeaders,
+          ...headers,
+        },
+        body: body ? JSON.stringify(body) : undefined,
+      }
+    )
 
     if (!response.ok) {
       throw new Error(`Error fetching data: ${response.status}`)
@@ -117,7 +121,9 @@ export class WikiFetch {
   ): Promise<WikiRevision[]> {
     return this.fetch<WikiRevision[], RevisionParams>(
       `page/${encodeURIComponent(title)}/history`,
-      { params }
+      {
+        params,
+      }
     )
   }
 
@@ -129,7 +135,9 @@ export class WikiFetch {
   ): Promise<WikiRevision> {
     return this.fetch<WikiRevision, RevisionCountParams>(
       `page/${title}/history/count/${type}`,
-      { params }
+      {
+        params,
+      }
     )
   }
 

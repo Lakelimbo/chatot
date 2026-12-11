@@ -1,4 +1,5 @@
 import { SlashCommand, SlashCommandInteraction } from "@/commands/commands.d"
+import { isSlashCommandEnabled } from "@/config"
 import { CacheType, Interaction } from "discord.js"
 
 import { DiscordClient } from "@/lib/client"
@@ -14,6 +15,14 @@ async function executeSlashCommand(
   commandName: string,
   interaction: SlashCommandInteraction
 ) {
+  if (!isSlashCommandEnabled(commandName)) {
+    await interaction.reply({
+      content: "This command is disabled",
+      flags: "Ephemeral",
+    })
+    return
+  }
+
   try {
     const client = interaction.client as DiscordClient
     const commandConfig = client.SlashConfigs.find(
@@ -49,7 +58,7 @@ async function executeSlashCommand(
 }
 
 export default async (interaction: Interaction<CacheType>) => {
-  if (!interaction.isCommand()) {
+  if (!interaction.isCommand() || interaction.isPrimaryEntryPointCommand()) {
     return
   }
 

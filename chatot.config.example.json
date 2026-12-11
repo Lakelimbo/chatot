@@ -1,0 +1,60 @@
+{
+  "wiki": [
+    {
+      "name": "Bulbapedia",
+      "url": "https://bulbapedia.bulbagarden.net",
+      "onlyNamespaces": ["main"],
+      "type": "page"
+    },
+    {
+      "name": "Bulbagarden Archives",
+      "url": "https://archives.bulbagarden.net",
+      "prefix": "File",
+      "type": "file"
+    },
+    {
+      "name": "Bulbapedia templates",
+      "url": "https://bulbapedia.bulbagarden.net",
+      "pattern": "\\{\\{(?![Mm]odule:)(.*?)\\}\\}",
+      "titlePrefix": "Template:",
+      "type": "template"
+    },
+    {
+      "name": "Bulbapedia modules",
+      "url": "https://bulbapedia.bulbagarden.net",
+      "pattern": "\\{\\{(?:[Mm]odule):(.*?)\\}\\}",
+      "titlePrefix": "Module:",
+      "type": "module"
+    },
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org",
+      "prefix": ["w", "wp", "wikipedia"],
+      "interwiki": true
+    }
+  ],
+  "wikiLinks": {
+    "enable": true,
+    "pageLinks": true,
+    "templateLinks": true,
+    "moduleLinks": false,
+    "enableInterwiki": true,
+    "showEmbed": true,
+    "multipleLinks": "list",
+    "replyPing": false
+  },
+  "slashCommands": {
+    "enable": true,
+    "pageLinks": true,
+    "templateLinks": true,
+    "moduleLinks": false,
+    "specialPageLinks": false,
+    "revid": true,
+    "diff": true
+  },
+  "ignore": {
+    "everything": false,
+    "channels": [],
+    "users": []
+  }
+}

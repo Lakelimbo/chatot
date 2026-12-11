@@ -1,5 +1,5 @@
 import { SlashCommand, SlashCommandConfig } from "@/commands/commands.d"
-import { env } from "@/env"
+import { getMainWiki } from "@/config"
 
 import { WikiFetch } from "@/lib/fetch/wiki"
 import { Logger } from "@/lib/logger"
@@ -17,7 +17,9 @@ const config: SlashCommandConfig = {
   ],
 }
 
-const wiki = new WikiFetch()
+const mainWiki = getMainWiki()
+const wikiName = mainWiki.name ?? "the wiki"
+const wiki = new WikiFetch(mainWiki.url)
 
 const command: SlashCommand = {
   execute: async (interaction) => {
@@ -29,10 +31,10 @@ const command: SlashCommand = {
     try {
       const pages = await wiki.searchPages(title.value as string)
       const list = pages.map(
-        (page) => `- [${page.title}](${env.WIKI_URL}/wiki/${page.key})`
+        (page) => `- [${page.title}](${mainWiki.url}/wiki/${page.key})`
       )
 
-      const searchMore = `\n[You can also try searching on Bulbapedia itself.](${env.WIKI_URL}/w/index.php?title=Special:Search&search=${title.value}&fulltext=Search)`
+      const searchMore = `\n[You can also try searching on ${wikiName} itself.](${mainWiki.url}/w/index.php?title=Special:Search&search=${title.value}&fulltext=Search)`
       list.push(searchMore)
 
       await interaction.editReply({

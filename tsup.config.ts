@@ -6,7 +6,7 @@ export default defineConfig({
   clean: true,
   minify: true,
   outDir: "dist",
-  bundle: false,
+  bundle: true,
   esbuildOptions(options) {
     options.outbase = "./src"
   },
