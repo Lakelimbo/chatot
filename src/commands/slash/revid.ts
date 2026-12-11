@@ -1,5 +1,5 @@
 import { SlashCommand, SlashCommandConfig } from "@/commands/commands.d"
-import { env } from "@/env"
+import { getMainWiki } from "@/config"
 
 import { WikiFetch } from "@/lib/fetch/wiki"
 import { Logger } from "@/lib/logger"
@@ -17,7 +17,8 @@ const config: SlashCommandConfig = {
   ],
 }
 
-const wiki = new WikiFetch()
+const mainWiki = getMainWiki()
+const wiki = new WikiFetch(mainWiki.url)
 
 const command: SlashCommand = {
   execute: async (interaction) => {
@@ -41,7 +42,7 @@ const command: SlashCommand = {
       await interaction.editReply({
         embeds: [
           {
-            url: `${env.WIKI_URL}/w/index.php?title=${rev.page.key}&oldid=${rev.id}`,
+            url: `${mainWiki.url}/w/index.php?title=${rev.page.key}&oldid=${rev.id}`,
             title: `Revision ID ${rev.id}`,
             fields: [
               {

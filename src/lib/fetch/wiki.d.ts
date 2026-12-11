@@ -59,11 +59,7 @@ export type RevisionParams = {
 }
 
 export type RevisionCountType =
-  | "anonymous"
-  | "bot"
-  | "editors"
-  | "minor"
-  | "reverted"
+  "anonymous" | "bot" | "editors" | "minor" | "reverted"
 
 export type RevisionCountParams = {
   from?: number

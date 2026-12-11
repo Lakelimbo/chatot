@@ -1,5 +1,5 @@
 {
-  "watch": ["src"],
+  "watch": ["src", "chatot.config.json"],
   "ext": "ts,json",
   "ignore": ["src/**/*.spec.ts"],
   "exec": "tsx ./src/index.ts"

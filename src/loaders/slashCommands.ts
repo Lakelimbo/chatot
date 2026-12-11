@@ -7,6 +7,7 @@ import {
   SlashCommandOptionConfig,
   SlashCommandStringOptionConfig,
 } from "@/commands/commands.d"
+import { isSlashCommandEnabled } from "@/config"
 import { env } from "@/env"
 import { SlashCommandBuilder } from "discord.js"
 import fs from "fs-extra"
@@ -58,8 +59,12 @@ export async function loadSlashCommands() {
         continue
       }
 
-      if (config?.name == undefined) {
-        config.name = fileBasename
+      const commandName = config.name ?? fileBasename
+      config.name = commandName
+
+      if (!isSlashCommandEnabled(commandName)) {
+        Logger.Debug(`Skipping disabled slash command "${commandName}"}`)
+        continue
       }
 
       // Save the file name in the config (used during execution)

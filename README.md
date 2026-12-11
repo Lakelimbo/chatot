@@ -1,45 +1,19 @@
-# Chatot - Bulbagarden Discord bot
+# Chatot - Discord bot for wikis
 
-_Chatot_ is a Discord bot primarily made for [Bulbapedia](https://bulbapedia.bulbagarden.net) and [Bulbagarden Archives](https://archives.bulbagarden.net). It helps by intercepting wiki links while also having useful commands for quick information about the wiki.
+_Chatot_ is a semi-successor to the old WikiBuddyOperator Discord bot, allowing Discord server members to more easily link wiki pages on messages.
 
-## Cheatsheet
+The bot was originally developed for [Bulbapedia](https://bulbapedia.bulbagarden.net), but now it supports any [MediaWiki](https://mediawiki.org) installation with access to its [REST API](https://www.mediawiki.org/wiki/API:REST_API).
 
-### Message commands
+Check how to use Chatot on the [GitHub wiki](https://github.com/Lakelimbo/chatot/wiki).
 
-There are a few message commands, which returns the most suitable result found on Bulbapedia or Bulbagarden Archives:
+## Development
 
-| Syntax              | Example               | Description                                                                            |
-| ------------------- | --------------------- | -------------------------------------------------------------------------------------- |
-| `[[<name>]]`        | `[[pikachu]]`         | Returns articles, categories, or help pages on Bulbapedia                              |
-| `[[File:<name>]]`   | `[[file:chesnaught]]` | Returns files on Bulbagarden Archives. You do not necessarily need the file extension. |
-| `{{<name>}}`        | `{{typeIcon}}`        | Returns a template on Bulbapedia                                                       |
-| `{{Module:<name>}}` | `{{module:kanban}}`   | Returns a Lua module on Bulbapedia                                                     |
+Requirements:
 
-They can be enabled (or disabled) with the following environment variables (all are boolean):
+- Node.js >= v26
+- pnpm >= 12
 
-| Environment variable       | Default |
-| ---------------------------| ------- |
-| `ENABLE_REGULAR_WIKILINKS` | `true`  |
-| `ENABLE_FILE_LINKS`        | `true`  |
-| `ENABLE_TEMPLATE_LINKS`    | `false` |
-| `ENABLE_MODULE_LINKS`      | `false` |
-
-### Slash commands
-
-- `/revid`: Get a specific revision
-  - **id**: ID of this revision
-- `/search`: Search on Bulbapedia
-  - **title**: title for the search
-- `/ping`: Ping command for development purposes
-
-## Technical details
-
-### Requirements
-
-- Node.js >= v20
-- PNPM >= v10
-
-### Running Chatot
+### Running
 
 ```sh
 # development
@@ -51,12 +25,15 @@ pnpm build
 # start in production
 pnpm start
 
-# general formatting
+# formatting
 pnpm format
 ```
 
+> [!NOTE]
+> For development or debugging purposes, set `IS_DEVELOPMENT` to `true` in your environment variable (or a .env file) to enable Debug-level logs.
+
 ## Credits
 
-- Hero of Lylat (formerly Bulbatech)
+- Hero of Lylat
 - KenderCharmeleon
-- Originally based on [dan5py](https://github.com/dan5py/discordjs-template-ts)'s template
+- Originally based on [dan5py's template](https://github.com/dan5py/discordjs-template-ts)
