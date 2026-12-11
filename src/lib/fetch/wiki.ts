@@ -1,4 +1,4 @@
-import { getMainWiki } from "@/config";
+import { config, getMainWiki } from "@/config";
 
 import type {
   LanguageLinkParams,
@@ -29,7 +29,7 @@ export class WikiFetch {
     this.defaultHeaders = {
       Accept: "application/json",
       "Content-Type": "application/json",
-      "User-Agent": "ChatotBot/1.1.0 (gabriel@lakelimbo.xyz)",
+      "User-Agent": config.userAgent,
       ...defaultHeaders,
     };
   }
